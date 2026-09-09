@@ -33,7 +33,7 @@ def sing_song():
 
     threads = []
     for i in range(len(lyrics)):
-        lyric_text, speed = lyrics[i]        # avoid shadowing
+        lyric_text, speed = lyrics[i]        
         t = Thread(target=sing_lyrics, args=(lyric_text, delays[i], speed))
         threads.append(t)
         t.start()
@@ -42,5 +42,5 @@ def sing_song():
     for t in threads:
         t.join()
 
-if __name__ == "__main__":    # double underscores
+if __name__ == "__main__":    
     sing_song()
